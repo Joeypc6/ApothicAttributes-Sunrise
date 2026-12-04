@@ -1,0 +1,14 @@
+id = "apothic_attributes"
+name = "Apothic Attributes"
+version = "3.1.0"
+description = "Work-in-progress native Sunrise port of Apothic Attributes."
+authors = ["Joeypc6", "Shadows_of_Fire"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+sunrise = "ba1f24e4ad41246b558230aa665539dc768b1287"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

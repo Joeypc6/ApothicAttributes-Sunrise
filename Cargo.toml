@@ -1,0 +1,7 @@
+[package]
+name = "mod-apothic_attributes"
+version = "3.1.0"
+edition = "2024"
+
+[dependencies]
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }

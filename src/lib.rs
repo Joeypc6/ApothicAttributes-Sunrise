@@ -1,10 +1,12 @@
 mod att;
 mod block_xp;
 mod catalog;
+mod commands;
 mod combat_rules;
 mod draw_speed;
 mod effects;
 mod mechanics;
+mod modifiers;
 mod rng;
 
 use catalog::{ATTRIBUTES, Display};
@@ -52,6 +54,17 @@ impl Hooks for Attributes {
         mechanics::register(registrar);
         combat_rules::register(registrar);
         effects::register(registrar);
+        let _ = modifiers::ELYTRA.set(registrar.item_key("minecraft:elytra"));
+    }
+
+    /// Java's `/apoth` root with `BonusModifierCommand` under it.
+    fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
+        event.commands.push(commands::command());
+    }
+
+    /// Java's `bonusModifiers`, `stackAttrModifierCompat` and `affixModifiers`, in Java's order.
+    fn item_attribute_modifier(&self, event: &mut ItemAttributeModifierEvent<'_>) {
+        modifiers::apply(&event.stack, event.modifiers);
     }
 
     #[listener(priority = 100)]

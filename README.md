@@ -1,5 +1,7 @@
 # Apothic Attributes for Sunrise
 
+![Apothic Attributes icon](icon.png)
+
 Work in progress against Apothic Attributes 3.1.0 for Minecraft Java Edition 26.1.2.
 The Sunrise package targets 26.3 with the public SDK at
 `814d486a73389a36d02a4e5b1e04e43edd13a439` (Dev 2026-12-02).
@@ -11,13 +13,24 @@ armor and protection pierce and shred (bit-exact with Java's float math),
 Sundering, critical strikes, projectile damage, arrow damage and velocity
 (tridents included), dodge, healing received, experience gained (mob kills and
 block breaking), draw speed, Bleeding, and the Grievous Wounds, Bursting
-Vitality and Ancient Knowledge modifiers. `tests/ingame.sh` checks them in a
-running game.
+Vitality and Ancient Knowledge modifiers. It also has the
+`bonus_attribute_modifiers` and `bonus_stack_attribute_modifiers` item
+components, `/apoth add_bonus_modifier`, Java's config file
+(`config/apotheosis/apothic_attributes.cfg`, reloaded with `/reload`), ability
+cooldowns scaled by `cooldown_reduction`, and effect descriptions in potion and
+effect tooltips. `tests/ingame.sh` checks the mechanics in a running game.
 
 Missing Sunrise APIs block life steal, overheal, fire, cold and current-health
 damage, Detonation, Flying, trident hit damage, and the vanilla-crit damage
-rule. The workspace `MISSING-APIS.md` lists each one. Client UI, config,
-commands and item bonus modifiers are still to do.
+rule. Still to do: the attributes screen, attribute tooltips, the 35 potions
+(Sunrise mods can't add potion types yet), and the JEI plugin.
+
+**Parity: 6%** (4 of 72 features the same as Java). Most working features wait
+for a Windows PC test run; see [PARITY.md](PARITY.md) for each row and the known
+issues, and [CHANGELOG.md](CHANGELOG.md).
+
+Screenshots: none yet. The attributes screen isn't ported, so the mod has no UI
+of its own to show.
 
 Run `cargo sunrise-mod build` to create `target/sunrise-mod/apothic_attributes.smod`.
 The upstream Java mod requires Placebo 10.0.0 or later. This native

@@ -1,5 +1,8 @@
+mod att;
 mod catalog;
 mod draw_speed;
+mod mechanics;
+mod rng;
 
 use catalog::{ATTRIBUTES, Display};
 use mod_api::*;
@@ -43,6 +46,7 @@ impl Hooks for Attributes {
                 .modify_entity_attributes(entity, attributes)
                 .expect("each pinned vanilla entity has a default attribute row");
         }
+        mechanics::register(registrar);
     }
 
     #[listener(priority = 100)]
@@ -60,6 +64,44 @@ impl Hooks for Attributes {
             event.amount = (f64::from(event.amount) * factor) as i32;
         }
         Flow::Continue
+    }
+
+    /// Java's `AttributeEvents.heal` (HIGH): scale healing by `healing_received`.
+    #[listener(priority = 100)]
+    fn living_heal(&self, _context: &dyn LoopContext, event: &mut LivingHealEvent<'_>) -> Flow {
+        mechanics::heal(event)
+    }
+
+    /// Java's `AttributeEvents.arrow` (default): scale a joining arrow once.
+    fn entity_join_level(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut EntityJoinLevelEvent<'_>,
+    ) -> Flow {
+        mechanics::arrow(host, event)
+    }
+
+    /// Java's three `LivingIncomingDamageEvent` listeners in one call, in Java's order
+    /// (projDmg HIGHEST, then crit and melee dodge HIGH); 300 matches projDmg's priority.
+    #[listener(priority = 300)]
+    fn living_incoming_damage(
+        &self,
+        level: &mut dyn HitHost,
+        event: &mut LivingIncomingDamageEvent<'_>,
+    ) -> Flow {
+        mechanics::incoming_damage(level, event)
+    }
+
+    /// Java's `AttributeEvents.dodge` (projectile branch, HIGH). `fixMCF9370` (LOWEST,
+    /// receiveCancelled) has no public write surface, so its situation is only detected
+    /// and logged here.
+    #[listener(priority = 100)]
+    fn projectile_impact(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut ProjectileImpactEvent<'_>,
+    ) -> Flow {
+        mechanics::projectile_impact(host, event)
     }
 
     fn living_entity_use_item_tick(

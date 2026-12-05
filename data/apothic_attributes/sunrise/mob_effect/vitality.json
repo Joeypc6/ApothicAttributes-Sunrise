@@ -1,4 +1,12 @@
 {
   "category": "beneficial",
-  "color": 16733525
+  "color": 16733525,
+  "attribute_modifiers": [
+    {
+      "attribute": "apothic_attributes:healing_received",
+      "id": "apothic_attributes:bursting_vitality",
+      "amount": 0.2,
+      "operation": "add_value"
+    }
+  ]
 }

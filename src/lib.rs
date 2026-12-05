@@ -1,7 +1,9 @@
 mod att;
+mod block_xp;
 mod catalog;
 mod combat_rules;
 mod draw_speed;
+mod effects;
 mod mechanics;
 mod rng;
 
@@ -49,6 +51,7 @@ impl Hooks for Attributes {
         }
         mechanics::register(registrar);
         combat_rules::register(registrar);
+        effects::register(registrar);
     }
 
     #[listener(priority = 100)]
@@ -66,6 +69,17 @@ impl Hooks for Attributes {
             event.amount = (f64::from(event.amount) * factor) as i32;
         }
         Flow::Continue
+    }
+
+    /// Java's `AttributeEvents.blockBreak` (HIGH): read the breaker's multiplier here...
+    fn break_block(&self, host: &mut dyn ServerHost, event: &mut BreakBlockEvent<'_>) -> Flow {
+        block_xp::break_block(host, event)
+    }
+
+    /// ...and scale the dropped experience here.
+    #[listener(priority = 100)]
+    fn block_drops(&self, _level: &dyn LevelHost, event: &mut BlockDropsEvent<'_>) -> Flow {
+        block_xp::block_drops(event)
     }
 
     /// Java's `AttributeEvents.heal` (HIGH): scale healing by `healing_received`.

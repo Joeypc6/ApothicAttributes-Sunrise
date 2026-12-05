@@ -2,22 +2,22 @@
 
 Work in progress against Apothic Attributes 3.1.0 for Minecraft Java Edition 26.1.2.
 The Sunrise package targets 26.3 with the public SDK at
-`ba1f24e4ad41246b558230aa665539dc768b1287`, the same pin as Apothic Spawners 2.0.1.
+`814d486a73389a36d02a4e5b1e04e43edd13a439` (Dev 2026-12-02).
 
-The first native pass registers the 21 Java attributes with their original IDs,
-defaults, ranges, sync flags, and display types. It installs their default
-values on the vanilla living entity types in the pinned build and applies the
-Experience Gained attribute to mob XP drops credited to a player. Draw Speed
-adjusts the player use timer for vanilla bows, crossbows, and tridents. The
-seven effect definitions currently supply registry IDs, categories, and
-particle colors.
+The port registers the 21 Java attributes with their original IDs, defaults,
+ranges, sync flags, and display types, and installs them on the vanilla living
+entity types. Working mechanics: Apothic's armor and protection formulas with
+armor and protection pierce and shred (bit-exact with Java's float math),
+Sundering, critical strikes, projectile damage, arrow damage and velocity
+(tridents included), dodge, healing received, experience gained (mob kills and
+block breaking), draw speed, Bleeding, and the Grievous Wounds, Bursting
+Vitality and Ancient Knowledge modifiers. `tests/ingame.sh` checks them in a
+running game.
 
-Java parity is pending for effect behavior and potion brewing, combat and
-healing, block XP, projectile behavior, cooldowns, additional modded living
-entity types, configuration, and client UI. The pinned `living_heal` hook
-provides an entity ID and a loop context without a live attribute reader.
-The custom effect tick API queues damage with a type and amount, while Java
-Bleeding supplies its holder's last attacker to the damage source.
+Missing Sunrise APIs block life steal, overheal, fire, cold and current-health
+damage, Detonation, Flying, trident hit damage, and the vanilla-crit damage
+rule. The workspace `MISSING-APIS.md` lists each one. Client UI, config,
+commands and item bonus modifiers are still to do.
 
 Run `cargo sunrise-mod build` to create `target/sunrise-mod/apothic_attributes.smod`.
 The upstream Java mod requires Placebo 10.0.0 or later. This native

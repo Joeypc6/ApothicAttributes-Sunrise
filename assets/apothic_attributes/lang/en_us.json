@@ -1,0 +1,16 @@
+{
+  "effect.apothic_attributes.bleeding": "Bleeding",
+  "effect.apothic_attributes.bleeding.desc": "Deals damage over time that armor doesn't stop.",
+  "effect.apothic_attributes.detonation": "Detonation",
+  "effect.apothic_attributes.detonation.desc": "Turns the time left burning into a burst of fire damage.",
+  "effect.apothic_attributes.flying": "Flying",
+  "effect.apothic_attributes.flying.desc": "Lets you fly as in creative mode.",
+  "effect.apothic_attributes.grievous": "Grievous Wounds",
+  "effect.apothic_attributes.grievous.desc": "Reduces the healing you receive.",
+  "effect.apothic_attributes.knowledge": "Ancient Knowledge",
+  "effect.apothic_attributes.knowledge.desc": "Increases the experience you gain.",
+  "effect.apothic_attributes.sundering": "Sundering",
+  "effect.apothic_attributes.sundering.desc": "Lowers your damage resistance.",
+  "effect.apothic_attributes.vitality": "Bursting Vitality",
+  "effect.apothic_attributes.vitality.desc": "Increases the healing you receive."
+}

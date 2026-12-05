@@ -29,8 +29,10 @@ rule. Still to do: the attributes screen, attribute tooltips, the 35 potions
 for a Windows PC test run; see [PARITY.md](PARITY.md) for each row and the known
 issues, and [CHANGELOG.md](CHANGELOG.md).
 
-Screenshots: none yet. The attributes screen isn't ported, so the mod has no UI
-of its own to show.
+![A Sundering II potion tooltip in the inventory](docs/images/potion.png)
+
+A Sundering potion. The effect names come from the port's own language file;
+the effect description line Java adds under the name doesn't show in game yet.
 
 Run `cargo sunrise-mod build` to create `target/sunrise-mod/apothic_attributes.smod`.
 The upstream Java mod requires Placebo 10.0.0 or later. This native

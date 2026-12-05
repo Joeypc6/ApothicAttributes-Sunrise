@@ -15,3 +15,4 @@ test run, see PARITY.md).
 - `config/apotheosis/apothic_attributes.cfg` with Java's options, read at server start and on `/reload`.
 - Ability cooldowns (`AbilityCooldowns`), scaled by `cooldown_reduction`, saved with the player.
 - Effect descriptions in potion tooltips and in the inventory's effect tooltips.
+- English names and descriptions for the seven effects, written for this port.

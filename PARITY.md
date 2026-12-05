@@ -71,7 +71,7 @@ Port target: Sunrise Dev 814d486 (2026-12-02). Evidence: unit tests (`cargo test
 | Data | Registries entity_equipment_slot and entity_slot_group | Missing | Not registered; bonus_stack_attribute_modifiers parses the Java slot-group ids |
 | GUI and client | Attributes screen in the inventory (AttributesGui) | Missing | Not implemented |
 | GUI and client | Attribute tooltips with modifier sources | Missing | Not implemented |
-| GUI and client | Potion tooltips | Untested | src/client.rs: effect descriptions on single-custom-effect potions and in the effect screen (duration folded into the name, advanced id); effect modifier lines are missing because effect templates aren't readable; unit tests |
+| GUI and client | Potion tooltips | Untested | src/client.rs: effect descriptions on single-custom-effect potions and in the effect screen (duration folded into the name, advanced id); in a Linux test run the potion's description line didn't appear; effect modifier lines are missing because effect templates aren't readable; unit tests |
 | GUI and client | Crit particle packet | Missing | Not implemented |
 | GUI and client | Config sync packet | Missing | Not implemented |
 | Command | /apoth root command | Untested | src/commands.rs registers /apoth (op level 2); not tested in game |

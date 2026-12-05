@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apothic Attributes for Sunrise: an in-game screenshot, parity and known issues for 3.1.0-alpha.1.">
+<title>Apothic Attributes for Sunrise</title>
+<link rel="icon" href="images/icon.png">
+<style>
+  :root {
+    color-scheme: dark;
+    background: #1b2020;
+    color: #f5eee2;
+    font: 1rem/1.6 system-ui, sans-serif;
+  }
+  body { margin: 0; }
+  main, footer { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+  header { padding-block: clamp(2rem, 7vw, 5rem) 2rem; }
+  h1, h2 { line-height: 1.12; margin-block: 0 .6rem; }
+  h1 { font: 700 clamp(2.75rem, 9vw, 6rem)/.94 Georgia, serif; }
+  h2 { font: 700 clamp(1.6rem, 4vw, 2.45rem)/1.12 Georgia, serif; }
+  p { margin-block: .65rem; max-width: 66ch; }
+  a { color: #ffd19b; }
+  a:focus-visible { outline: 2px solid #ffd19b; outline-offset: 4px; }
+  .heading { display: flex; align-items: center; gap: 1rem; }
+  .icon { width: 3.25rem; height: 3.25rem; image-rendering: pixelated; }
+  .compatibility { color: #ffd19b; font-weight: 650; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #57574b; box-sizing: border-box; }
+  figcaption { padding: .55rem 0 .35rem; color: #d5cabc; }
+  section { margin-block: clamp(2rem, 6vw, 4rem); }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.15rem; }
+  .issues { border-block: 1px solid #57574b; padding-block: 1.4rem; }
+  footer { padding-block: 0 2rem; color: #d5cabc; }
+  @media (max-width: 42rem) { .gallery { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <header>
+    <div class="heading">
+      <img class="icon" src="images/icon.png" alt="" width="64" height="64">
+      <h1>Apothic Attributes</h1>
+    </div>
+    <p class="compatibility">3.1.0-alpha.1 for Sunrise Dev <code>814d486</code></p>
+    <p>Twenty-one new attributes, from critical strikes and dodge to armor pierce and life steal, with Apothic's armor and protection rules and five new effects.</p>
+    <p><a href="https://github.com/Joeypc6/ApothicAttributes-Sunrise">Source on GitHub</a> · <a href="https://github.com/Joeypc6/ApothicAttributes-Sunrise/blob/main/PARITY.md">Parity audit</a></p>
+  </header>
+
+  <figure>
+    <img src="images/potion.png" width="1280" height="720" alt="A Sundering II potion tooltip with the effect's description under its name and duration">
+    <figcaption>A Sundering potion with its effect description.</figcaption>
+  </figure>
+
+  <section class="issues" aria-labelledby="known-issues">
+    <h2 id="known-issues">Known issues</h2>
+    <p>Parity audit: 6% (4 of 72 features the same as Java). Most working features haven't had a Windows PC test run yet, so the audit counts them as untested.</p>
+    <p>Life steal, overheal, fire, cold and current-health damage, Detonation, Flying and trident hit damage wait for Sunrise APIs.</p>
+    <p>The attributes screen, attribute tooltips and the 35 potions aren't ported yet. The effect description line under a potion's effect doesn't show in game yet.</p>
+    <p><a href="https://github.com/Joeypc6/ApothicAttributes-Sunrise/blob/main/CHANGELOG.md">Read the changelog</a></p>
+  </section>
+</main>
+<footer>
+  <p>Ported from Apothic Attributes by Shadows_of_Fire. MIT. The effect names and descriptions are new text. <a href="https://github.com/Joeypc6/ApothicAttributes-Sunrise">Source and attribution</a></p>
+</footer>
+</html>

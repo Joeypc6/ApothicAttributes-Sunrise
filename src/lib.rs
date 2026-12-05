@@ -1,6 +1,7 @@
 mod att;
 mod block_xp;
 mod catalog;
+mod client;
 mod commands;
 mod config;
 /// The `AbilityCooldowns` API for dependent ports.
@@ -74,6 +75,17 @@ impl Hooks for Attributes {
     /// `ApothicAttributes.pruneCooldowns`.
     fn player_logged_in(&self, host: &mut dyn ServerHost, event: &mut PlayerLoggedInEvent<'_>) {
         cooldowns::prune_on_login(host, event.player);
+    }
+
+    /// `AttributesLibClient.potionTooltips`.
+    fn item_tooltip(&self, host: &dyn ClientHost, event: &mut ItemTooltipEvent<'_>) {
+        client::item_tooltip(host, event);
+    }
+
+    /// `AttributesLibClient.effectGuiTooltips` (HIGH).
+    #[listener(priority = 100)]
+    fn gather_effect_screen_tooltips(&self, host: &dyn ClientHost, event: &mut GatherEffectScreenTooltipsEvent<'_, '_>) {
+        client::effect_tooltips(host, event);
     }
 
     /// Java's `/apoth` root with `BonusModifierCommand` under it.

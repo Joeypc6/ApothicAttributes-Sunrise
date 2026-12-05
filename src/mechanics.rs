@@ -91,7 +91,11 @@ pub(crate) fn heal(event: &mut LivingHealEvent<'_>) -> Flow {
 /// Java's `AttributeEvents.arrow`: scale a joining arrow's base damage and velocity by
 /// the owner's attributes, once per arrow.
 pub(crate) fn arrow(host: &mut dyn ServerHost, event: &mut EntityJoinLevelEvent<'_>) -> Flow {
-    if !matches!(event.kind, "minecraft:arrow" | "minecraft:spectral_arrow") {
+    // Java: `instanceof AbstractArrow` (arrow, spectral arrow, trident).
+    if !matches!(
+        event.kind,
+        "minecraft:arrow" | "minecraft:spectral_arrow" | "minecraft:trident"
+    ) {
         return Flow::Continue;
     }
     let subject = event.subject;
@@ -130,6 +134,7 @@ pub(crate) fn incoming_damage(
     projectile_damage(level, event);
     critical_strike(level, event);
     melee_dodge(level, event);
+    crate::combat_rules::apply(level, event);
     if event.cancelled {
         Flow::Cancel
     } else {
@@ -155,7 +160,7 @@ fn projectile_damage(level: &mut dyn HitHost, event: &mut LivingIncomingDamageEv
     };
     if let Some(mult) = shooter.attribute_value(PROJECTILE_DAMAGE) {
         let current = event.container.new_damage();
-        let scaled = (current as f64 * mult) as f32;
+        let scaled = current * mult as f32;
         let _ = event.container.set_new_damage(scaled);
     }
 }
@@ -176,22 +181,19 @@ fn critical_strike(level: &mut dyn HitHost, event: &mut LivingIncomingDamageEven
             return;
         }
     }
-    let crit_chance = attacker.attribute_value(CRIT_CHANCE).unwrap_or(0.0);
-    let crit_dmg = attacker.attribute_value(CRIT_DAMAGE).unwrap_or(1.0);
-    let base = event.container.new_damage() as f64;
-    let mut chance = crit_chance;
-    let mut dmg = crit_dmg;
+    // Java: `double critChance`, `float critDmg`, `float damage`.
+    let mut chance = attacker.attribute_value(CRIT_CHANCE).unwrap_or(0.0);
+    let mut dmg = attacker.attribute_value(CRIT_DAMAGE).unwrap_or(1.0) as f32;
+    let base = event.container.new_damage();
     let mut damage = base;
     level.with_random(|rand| {
-        while rand.next_float() as f64 <= chance && dmg > 1.0 {
+        while f64::from(rand.next_float()) <= chance && dmg > 1.0 {
             chance -= 1.0;
             damage += base * (dmg - 1.0);
             dmg *= 0.85;
         }
     });
-    if damage > base {
-        let _ = event.container.set_new_damage(damage as f32);
-    }
+    let _ = event.container.set_new_damage(damage);
 }
 
 /// Java's `AttributeEvents.dodge` (melee branch): the direct entity is the attacker (a

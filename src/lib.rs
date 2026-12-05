@@ -1,5 +1,6 @@
 mod att;
 mod catalog;
+mod combat_rules;
 mod draw_speed;
 mod mechanics;
 mod rng;
@@ -47,6 +48,7 @@ impl Hooks for Attributes {
                 .expect("each pinned vanilla entity has a default attribute row");
         }
         mechanics::register(registrar);
+        combat_rules::register(registrar);
     }
 
     #[listener(priority = 100)]

@@ -3,6 +3,8 @@ mod block_xp;
 mod catalog;
 mod commands;
 mod config;
+/// The `AbilityCooldowns` API for dependent ports.
+pub mod cooldowns;
 mod combat_rules;
 mod draw_speed;
 mod effects;
@@ -55,6 +57,7 @@ impl Hooks for Attributes {
         mechanics::register(registrar);
         combat_rules::register(registrar);
         effects::register(registrar);
+        cooldowns::COOLDOWNS.register(registrar);
         let _ = modifiers::ELYTRA.set(registrar.item_key("minecraft:elytra"));
     }
 
@@ -66,6 +69,11 @@ impl Hooks for Attributes {
     /// Java's `al_config` reload listener.
     fn add_server_reload_listeners(&self, _context: &dyn ReloadContext, _event: &mut AddServerReloadListenersEvent<'_>) {
         config::reload();
+    }
+
+    /// `ApothicAttributes.pruneCooldowns`.
+    fn player_logged_in(&self, host: &mut dyn ServerHost, event: &mut PlayerLoggedInEvent<'_>) {
+        cooldowns::prune_on_login(host, event.player);
     }
 
     /// Java's `/apoth` root with `BonusModifierCommand` under it.

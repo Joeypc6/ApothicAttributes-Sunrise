@@ -5,7 +5,7 @@
     {
       "attribute": "apothic_attributes:experience_gained",
       "id": "apothic_attributes:ancient_knowledge",
-      "amount": 4.0,
+      "amount": 3.0,
       "operation": "add_multiplied_total"
     }
   ]

@@ -37,9 +37,6 @@ pub(crate) const PROT_SHRED: &str = "apothic_attributes:prot_shred";
 const ARMOR: &str = "minecraft:armor";
 const ARMOR_TOUGHNESS: &str = "minecraft:armor_toughness";
 
-/// `ALConfig.negativeArmorFactor` default.
-pub(crate) const NEGATIVE_ARMOR_FACTOR: f32 = 0.015;
-
 pub(crate) struct Keys {
     bypasses_armor: TagKey<DamageTypeKey>,
     bypasses_effects: TagKey<DamageTypeKey>,
@@ -127,7 +124,7 @@ pub(crate) fn damage_after_armor(
         }
     }
     if armor <= 0.0 {
-        return amount + (NEGATIVE_ARMOR_FACTOR * -armor * amount);
+        return amount + (crate::config::negative_armor_factor() * -armor * amount);
     }
     let mut reduction = armor_damage_reduction(amount, armor);
     if let Some(delta) = effectiveness_delta {

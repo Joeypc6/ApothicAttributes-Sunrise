@@ -2,6 +2,7 @@ mod att;
 mod block_xp;
 mod catalog;
 mod commands;
+mod config;
 mod combat_rules;
 mod draw_speed;
 mod effects;
@@ -55,6 +56,16 @@ impl Hooks for Attributes {
         combat_rules::register(registrar);
         effects::register(registrar);
         let _ = modifiers::ELYTRA.set(registrar.item_key("minecraft:elytra"));
+    }
+
+    /// `ALConfig.load()`: the server's copy of the config.
+    fn server_about_to_start(&self, host: &mut dyn ServerHost, _event: &mut ServerAboutToStartEvent) {
+        config::load(host.config_dir());
+    }
+
+    /// Java's `al_config` reload listener.
+    fn add_server_reload_listeners(&self, _context: &dyn ReloadContext, _event: &mut AddServerReloadListenersEvent<'_>) {
+        config::reload();
     }
 
     /// Java's `/apoth` root with `BonusModifierCommand` under it.
